@@ -43,7 +43,8 @@ const MATCHES = [
       { name: "Rajeev Kumar", runs: 3, balls: 11, wickets: 0, overs: 0, runsGiven: 0, catches: 0, runOuts: 0 },
       { name: "Rudra Chaudhary", runs: 1, balls: 2, wickets: 0, overs: 3, runsGiven: 14, catches: 0, runOuts: 0 },
       { name: "YUG", runs: 1, balls: 2, wickets: 1, overs: 4, runsGiven: 23, catches: 0, runOuts: 1 },
-      { name: "Avi", runs: 24, balls: 37, wickets: 0, overs: 0, runsGiven: 0, catches: 0, runOuts: 1 },
+      { name: "Ganja", runs: 14, balls: 22, wickets: 0, overs: 0, runsGiven: 0, catches: 0, runOuts: 1 },
+      { name: "Chirag Bhaiya", runs: 10, balls: 15, wickets: 0, overs: 0, runsGiven: 0, catches: 0, runOuts: 0 },
       { name: "Aniket Chaudhary", runs: 19, balls: 15, wickets: 1, overs: 4, runsGiven: 17, catches: 1, runOuts: 0 },
       { name: "Sonu", runs: 3, balls: 6, wickets: 1, overs: 2, runsGiven: 16, catches: 0, runOuts: 0 },
       { name: "Yogi Ashish", runs: 0, balls: 2, wickets: 0, overs: 4, runsGiven: 30, catches: 0, runOuts: 0 }
@@ -410,20 +411,19 @@ const MATCHES = [
 const SEASON_TOTALS = {
   batters: [
     { name: "Rudra Chaudhary",  runs: 152 },
-    { name: "Aniket Chaudhary", runs: 198 },
+    { name: "Aniket Chaudhary", runs: 199 },
     { name: "Devansh Bhaiya",   runs: 75 },
     { name: "YUG",              runs: 174 },
     { name: "Pankaj Bhaiya",    runs: 314 },
     { name: "Rajeev Kumar",     runs: 56 },
     { name: "Yogi Ashish",      runs: 67 },
-    { name: "Chirag Bhaiya",    runs: 221 },
+    { name: "Chirag Bhaiya",    runs: 231 },
     { name: "Hardik Swami",     runs: 47 },
     { name: "Atharv",           runs: 42 },
     { name: "Sachin Bhaiya",    runs: 0 },
     { name: "Kartik",           runs: 6 },
     { name: "Tejas",            runs: 4 },
-    { name: "Ganja",            runs: 6 },
-    { name: "Avi", runs: 24 },
+    { name: "Ganja",            runs: 20 },
     { name: "Sonu", runs: 3 }
   ],
   bowlers: [
@@ -441,7 +441,6 @@ const SEASON_TOTALS = {
     { name: "Kartik",           wickets: 0 },
     { name: "Tejas",            wickets: 1 },
     { name: "Ganja",            wickets: 0 },
-    { name: "Avi", wickets: 0 },
     { name: "Sonu", wickets: 1 }
   ]
 };
