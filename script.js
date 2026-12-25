@@ -27,14 +27,14 @@ const PLAYERS = [
 // members array (captain included) so it can render as one lineup.
 const TEAMS = [
   {
-    name: "Yogi Blasters",
+    name: "Royal Challengers",
     captain: "Yogi Ashish",
-    members: ["Yogi Ashish", "Aniket Chaudhary", "YUG", "Rajeev Kumar"]
+    members: ["Yogi Ashish", "Aniket Chaudhary", "Chirag Bhaiya", "Ganja", "Devansh Bhaiya"]
   },
   {
-    name: "Rudra Challengers",
+    name: "Kings",
     captain: "Rudra Chaudhary",
-    members: ["Rudra Chaudhary", "Devansh Bhaiya", "Chirag Bhaiya", "Pankaj Bhaiya", "Hardik Swami"]
+    members: ["Rudra Chaudhary", "YUG", "Pankaj Bhaiya", "Rajeev Kumar", "Devansh Bhaiya"]
   }
 ];
 
