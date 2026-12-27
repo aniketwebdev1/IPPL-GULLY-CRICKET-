@@ -34,6 +34,23 @@
 
 const MATCHES = [
   {
+    id: "m19",
+    date: "2026-12-27",
+    label: "Kings vs Royal Challengers",
+    scores: { "Kings": 72, "Royal Challengers": 72 },
+    players: [
+      // Gully Crix scorecard: "Sonu" = Chirag Bhaiya, "Avi" = Ganja, "Rajeev Uncle" = Rajeev Kumar.
+      { name: "Aniket Chaudhary", runs: 41, balls: 30, wickets: 1, overs: 3, runsGiven: 20, catches: 0, runOuts: 0 },
+      { name: "YUG", runs: 16, balls: 22, wickets: 0, overs: 3, runsGiven: 29, catches: 0, runOuts: 0 },
+      { name: "Ganja", runs: 3, balls: 6, wickets: 0, overs: 1, runsGiven: 5, catches: 0, runOuts: 0 },
+      { name: "Yogi Ashish", runs: 2, balls: 2, wickets: 1, overs: 3, runsGiven: 18, catches: 0, runOuts: 0 },
+      { name: "Chirag Bhaiya", runs: 31, balls: 21, wickets: 0, overs: 1, runsGiven: 14, catches: 1, runOuts: 0 },
+      { name: "Pankaj Bhaiya", runs: 23, balls: 21, wickets: 0, overs: 3, runsGiven: 25, catches: 0, runOuts: 0 },
+      { name: "Rudra Chaudhary", runs: 6, balls: 15, wickets: 1, overs: 5, runsGiven: 28, catches: 0, runOuts: 0 },
+      { name: "Rajeev Kumar", runs: 2, balls: 4, wickets: 0, overs: 1, runsGiven: 5, catches: 0, runOuts: 0 }
+    ]
+  },
+  {
     id: "m18",
     date: "2026-12-26",
     label: "Royal Challengers vs Kings",
@@ -441,33 +458,33 @@ const MATCHES = [
    zyada wickets) yahi data se automatically nikalte hain
    — jo naam sabse upar aa jaaye, wahi winner ban jaata hai.
 
-   Last updated: 26 Dec 2026 (m18 ke baad)
+   Last updated: 27 Dec 2026 (m19 ke baad)
    ============================================ */
 
 const SEASON_TOTALS = {
   batters: [
-    { name: "Rudra Chaudhary",  runs: 158 },
-    { name: "Aniket Chaudhary", runs: 224 },
+    { name: "Rudra Chaudhary",  runs: 164 },
+    { name: "Aniket Chaudhary", runs: 265 },
     { name: "Devansh Bhaiya",   runs: 93 },
-    { name: "YUG",              runs: 195 },
-    { name: "Pankaj Bhaiya",    runs: 328 },
-    { name: "Rajeev Kumar",     runs: 62 },
-    { name: "Yogi Ashish",      runs: 77 },
-    { name: "Chirag Bhaiya",    runs: 269 },
+    { name: "YUG",              runs: 211 },
+    { name: "Pankaj Bhaiya",    runs: 351 },
+    { name: "Rajeev Kumar",     runs: 64 },
+    { name: "Yogi Ashish",      runs: 79 },
+    { name: "Chirag Bhaiya",    runs: 300 },
     { name: "Hardik Swami",     runs: 47 },
     { name: "Atharv",           runs: 42 },
     { name: "Sachin Bhaiya",    runs: 0 },
     { name: "Kartik",           runs: 6 },
     { name: "Tejas",            runs: 4 },
-    { name: "Ganja",            runs: 23 }
+    { name: "Ganja",            runs: 26 }
   ],
   bowlers: [
-    { name: "Yogi Ashish",      wickets: 12 },
+    { name: "Yogi Ashish",      wickets: 13 },
     { name: "Chirag Bhaiya",    wickets: 7 },
-    { name: "Aniket Chaudhary", wickets: 16 },
+    { name: "Aniket Chaudhary", wickets: 17 },
     { name: "YUG",              wickets: 21 },
     { name: "Rajeev Kumar",     wickets: 4 },
-    { name: "Rudra Chaudhary",  wickets: 14 },
+    { name: "Rudra Chaudhary",  wickets: 15 },
     { name: "Devansh Bhaiya",   wickets: 8 },
     { name: "Pankaj Bhaiya",    wickets: 5 },
     { name: "Hardik Swami",     wickets: 7 },
