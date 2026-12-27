@@ -29,12 +29,12 @@ const TEAMS = [
   {
     name: "Royal Challengers",
     captain: "Yogi Ashish",
-    members: ["Yogi Ashish", "Aniket Chaudhary", "Chirag Bhaiya", "Ganja"]
+    members: ["Yogi Ashish", "Aniket Chaudhary", "YUG", "Ganja"]
   },
   {
     name: "Kings",
     captain: "Rudra Chaudhary",
-    members: ["Rudra Chaudhary", "YUG", "Rajeev Kumar", "Devansh Bhaiya"]
+    members: ["Rudra Chaudhary", "Chirag Bhaiya", "Pankaj Bhaiya", "Rajeev Kumar"]
   }
 ];
 
