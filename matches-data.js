@@ -43,7 +43,7 @@ const MATCHES = [
       // Correction: Ashish 2 wickets aur Aniket 2 wickets (scorecard mein 3 aur 1).
       // Devansh ne dono teams se batting aur bowling ki: 0 (1) + 2 (12), 2 ov + 1 ov.
       // Rudra ke 3.3 ov = 3.5 overs, Ashish ke 3.4 ov = 3.67 overs.
-      { name: "Yogi Ashish", runs: 19, balls: 21, wickets: 2, overs: 3.67, runsGiven: 25, catches: 0, runOuts: 0 },
+      { name: "Yogi Ashish", runs: 19, balls: 21, wickets: 3, overs: 3.4, runsGiven: 25, catches: 0, runOuts: 0 },
       { name: "Aniket Chaudhary", runs: 23, balls: 15, wickets: 2, overs: 3, runsGiven: 18, catches: 1, runOuts: 0 },
       { name: "Chirag Bhaiya", runs: 16, balls: 21, wickets: 0, overs: 1, runsGiven: 2, catches: 0, runOuts: 0 },
       { name: "Devansh Bhaiya", runs: 2, balls: 13, wickets: 0, overs: 3, runsGiven: 19, catches: 0, runOuts: 0 },
@@ -555,7 +555,7 @@ const SEASON_TOTALS = {
     { name: "Ganja",            runs: 51 }
   ],
   bowlers: [
-    { name: "Yogi Ashish",      wickets: 20 },
+    { name: "Yogi Ashish",      wickets: 21 },
     { name: "Chirag Bhaiya",    wickets: 7 },
     { name: "Aniket Chaudhary", wickets: 21 },
     { name: "YUG",              wickets: 26 },
