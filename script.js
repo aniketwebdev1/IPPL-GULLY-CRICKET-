@@ -1,10 +1,9 @@
+
 /* ============================================
    IPPL — script.js
-   Edit the PLAYERS and fixtures arrays below with
-   your real squad and match schedule.
    ============================================ */
 
-// ---------- 1. SQUAD DATA (edit this) ----------
+// ---------- 1. SQUAD DATA ----------
 const PLAYERS = [
   { number: "01", name: "Aniket Chaudhary", role: "All-rounder" },
   { number: "02", name: "Yogi Ashish", role: "All- rounder" },
@@ -22,9 +21,7 @@ const PLAYERS = [
   { number: "14", name: "Ganja", role: "Batsman" },
 ];
 
-// ---------- 1b. TEAMS (edit this) ----------
-// Two teams for the season — captain listed separately, plus a
-// members array (captain included) so it can render as one lineup.
+// ---------- 1b. TEAMS ----------
 const TEAMS = [
   {
     name: "Royal Challengers",
@@ -38,9 +35,10 @@ const TEAMS = [
   }
 ];
 
-function renderTeams(){
+function renderTeams() {
   const grid = document.getElementById("teamsGrid");
   if (!grid) return;
+
   grid.innerHTML = TEAMS.map(team => `
     <div class="stat-panel team-card">
       <h3>${team.name}</h3>
@@ -53,13 +51,14 @@ function renderTeams(){
   `).join("");
 }
 
-function initials(name){
+function initials(name) {
   return name.split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
 }
 
-function renderSquad(){
+function renderSquad() {
   const grid = document.getElementById("squadGrid");
   if (!grid) return;
+
   grid.innerHTML = PLAYERS.map((p, i) => `
     <div class="player-card reveal" data-num="${p.number}" style="transition-delay:${(i % 4) * 70}ms">
       <span class="player-jersey">#${p.number}</span>
@@ -71,28 +70,26 @@ function renderSquad(){
   `).join("");
 }
 
-// ---------- 2. DAILY MATCH SCHEDULE (edit this) ----------
-// IPPL har din khelta hai — Monday se Sunday tak, roz isi time pe.
-// Time change karni ho toh yahan MATCH_START / MATCH_END edit karo.
-const MATCH_START = { hour: 19, minute: 40 }; // 7:40 PM
-const MATCH_END   = { hour: 21, minute: 30 }; // 9:30 PM
+// ---------- 2. DAILY MATCH SCHEDULE ----------
+const MATCH_START = { hour: 19, minute: 40 };
+const MATCH_END = { hour: 21, minute: 30 };
 const MATCH_GROUND = "Home Gully Ground";
 
 const WEEK_DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
-function fmt12h(h, m){
+function fmt12h(h, m) {
   const period = h >= 12 ? "PM" : "AM";
   const hr = ((h % 12) || 12);
   return `${hr}:${String(m).padStart(2, "0")} ${period}`;
 }
 
-// Weekly schedule list — matches happen daily, so every row shows the same
-// time, with today's row highlighted.
-function renderWeeklySchedule(){
+function renderWeeklySchedule() {
   const list = document.getElementById("fixtureList");
   if (!list) return;
+
   const todayIdx = new Date().getDay();
   const timeLabel = `${fmt12h(MATCH_START.hour, MATCH_START.minute)} – ${fmt12h(MATCH_END.hour, MATCH_END.minute)}`;
+
   list.innerHTML = WEEK_DAYS.map((day, i) => `
     <li class="fixture-item${i === todayIdx ? " fixture-today" : ""}">
       <div>
@@ -104,47 +101,62 @@ function renderWeeklySchedule(){
   `).join("");
 }
 
-function atTime(base, h, m){
+function atTime(base, h, m) {
   const d = new Date(base);
   d.setHours(h, m, 0, 0);
   return d;
 }
 
-// Live clock — current date & time, ticking every second.
-function startLiveClock(){
+// ---------- LIVE CLOCK ----------
+function startLiveClock() {
   const el = document.getElementById("liveClock");
   if (!el) return;
-  function tick(){
+
+  function tick() {
     const now = new Date();
-    const dateStr = now.toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "short", year: "numeric" });
-    const timeStr = now.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+
+    const dateStr = now.toLocaleDateString("en-IN", {
+      weekday: "long",
+      day: "numeric",
+      month: "short",
+      year: "numeric"
+    });
+
+    const timeStr = now.toLocaleTimeString("en-IN", {
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit"
+    });
+
     el.textContent = `${dateStr} — ${timeStr}`;
   }
+
   tick();
   setInterval(tick, 1000);
 }
 
-// Match timer — if it's currently between MATCH_START and MATCH_END today,
-// counts down to the match ending. Otherwise counts down to the next
-// MATCH_START (today if still ahead, tomorrow if today's match is over).
-function startCountdown(){
+// ---------- MATCH COUNTDOWN ----------
+function startCountdown() {
   const daysEl = document.getElementById("cdDays");
   const hoursEl = document.getElementById("cdHours");
   const minsEl = document.getElementById("cdMins");
   const secsEl = document.getElementById("cdSecs");
   const caption = document.getElementById("countdownCaption");
+
   if (!daysEl) return;
 
-  function tick(){
+  function tick() {
     const now = new Date();
+
     const startToday = atTime(now, MATCH_START.hour, MATCH_START.minute);
     const endToday = atTime(now, MATCH_END.hour, MATCH_END.minute);
 
     let target, live;
-    if (now >= startToday && now < endToday){
+
+    if (now >= startToday && now < endToday) {
       target = endToday;
       live = true;
-    } else if (now < startToday){
+    } else if (now < startToday) {
       target = startToday;
       live = false;
     } else {
@@ -158,10 +170,12 @@ function startCountdown(){
       : `Agla match — ${MATCH_GROUND} — shuru hone mein:`;
 
     const diff = target - now;
+
     const d = Math.floor(diff / (1000 * 60 * 60 * 24));
     const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
     const m = Math.floor((diff / (1000 * 60)) % 60);
     const s = Math.floor((diff / 1000) % 60);
+
     daysEl.textContent = String(d).padStart(2, "0");
     hoursEl.textContent = String(h).padStart(2, "0");
     minsEl.textContent = String(m).padStart(2, "0");
@@ -173,21 +187,13 @@ function startCountdown(){
 }
 
 // ---------- 2b. MATCH STATS ENGINE ----------
-// Reads MATCHES from matches-data.js (edit that file after every match).
 
-// strikeRate, economy, momBreakdown, momPoints, findManOfTheMatch,
-// playerReport, matchResult, formatMatchDate now live in stats-shared.js
-// (shared with the Past Records page) — index.html loads that file
-// before this one.
-
-// Winner banner — reads match.scores (team totals) and shows which team
-// won, with a confetti/glow celebration. If scores are tied, shows a
-// neutral "match tied" state instead.
-function renderWinnerBanner(match){
+// ---------- WINNER BANNER ----------
+function renderWinnerBanner(match) {
   const banner = document.getElementById("winnerBanner");
   if (!banner) return;
 
-  if (!match.scores){
+  if (!match.scores) {
     banner.innerHTML = "";
     banner.className = "winner-banner reveal in-view";
     delete banner.dataset.winner;
@@ -197,20 +203,39 @@ function renderWinnerBanner(match){
 
   const entries = Object.entries(match.scores);
   const sorted = [...entries].sort((a, b) => b[1] - a[1]);
+
   const isTie = sorted.length > 1 && sorted[0][1] === sorted[1][1];
 
-  if (isTie){
+  if (isTie) {
     banner.className = "winner-banner reveal in-view";
     delete banner.dataset.winner;
     delete banner.dataset.scoreline;
+
     banner.innerHTML = `
       <div class="winner-content">
         <div class="winner-scoreline">
-          ${entries.map(([name, runs]) => `<span class="wts"><span class="wts-name">${name}</span> made <span class="wts-runs">${runs}</span></span>`).join('<span class="winner-vs">vs</span>')}
+          ${entries.map(([name, runs]) => `
+            <span class="wts">
+              <span class="wts-name">${name}</span>
+              made <span class="wts-runs">${runs}</span>
+            </span>
+          `).join('<span class="winner-vs">vs</span>')}
         </div>
+
         <div class="winner-result">
-          <span class="mom-tag">🤝 Match Tied</span>
-          <span class="winner-congrats">Koi haara nahi, koi jeeta nahi!</span>
+          <span class="mom-tag">
+            ${match.superOver ? "🏆 Super Over Result" : "🤝 Match Tied"}
+          </span>
+
+          <span class="winner-name">
+            ${match.superOver
+              ? (match.result || "Super Over")
+              : "Match Tied"}
+          </span>
+
+          <span class="winner-congrats">
+            ${match.superOver ? "What a thrilling finish! 🎉" : "Koi haara nahi, koi jeeta nahi!"}
+          </span>
         </div>
       </div>
     `;
@@ -218,13 +243,20 @@ function renderWinnerBanner(match){
   }
 
   const winnerName = sorted[0][0];
-  const scoreLine = entries.map(([name, runs]) => `${name} ${runs}`).join("  vs  ");
+
   banner.className = "winner-banner reveal in-view";
+
   banner.innerHTML = `
     <div class="winner-content">
       <div class="winner-scoreline">
-        ${entries.map(([name, runs]) => `<span class="wts"><span class="wts-name">${name}</span> made <span class="wts-runs">${runs}</span></span>`).join('<span class="winner-vs">vs</span>')}
+        ${entries.map(([name, runs]) => `
+          <span class="wts">
+            <span class="wts-name">${name}</span>
+            made <span class="wts-runs">${runs}</span>
+          </span>
+        `).join('<span class="winner-vs">vs</span>')}
       </div>
+
       <div class="winner-result">
         <span class="mom-tag">🏆 Match Winner</span>
         <span class="winner-name">${winnerName}</span>
@@ -234,23 +266,156 @@ function renderWinnerBanner(match){
   `;
 }
 
-function renderMatchCenter(){
+// ---------- SUPER OVER RENDERER ----------
+function renderSuperOver(match) {
+  let container = document.getElementById("superOverCard");
+
+  if (!container) {
+    const scorecardBody = document.getElementById("scorecardBody");
+    if (!scorecardBody) return;
+
+    const table = scorecardBody.closest("table");
+    if (!table) return;
+
+    container = document.createElement("div");
+    container.id = "superOverCard";
+    table.insertAdjacentElement("afterend", container);
+  }
+
+  if (!match.superOver) {
+    container.innerHTML = "";
+    return;
+  }
+
+  const innings = Object.entries(match.superOver);
+
+  container.innerHTML = `
+    <div class="stat-panel" style="
+      margin-top:24px;
+      padding:22px;
+      border-radius:16px;
+      overflow:hidden;
+    ">
+
+      <h2 style="margin-bottom:8px;">
+        🏏 Super Over
+      </h2>
+
+      <p style="margin-bottom:20px;opacity:.75;">
+        ${match.result || "Super Over Result"}
+      </p>
+
+      <div style="
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));
+        gap:16px;
+      ">
+
+        ${innings.map(([team, data]) => `
+          <div style="
+            padding:16px;
+            border-radius:12px;
+            background:rgba(255,255,255,.04);
+            border:1px solid rgba(255,255,255,.12);
+            min-width:0;
+          ">
+
+            <h3>${team}</h3>
+
+            <div style="
+              font-size:32px;
+              font-weight:800;
+              margin:12px 0;
+            ">
+              ${data.score}
+            </div>
+
+            <div style="overflow-x:auto;">
+              <table style="width:100%;min-width:250px;">
+                <thead>
+                  <tr>
+                    <th>Batter</th>
+                    <th>R</th>
+                    <th>B</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  ${data.batting.map(p => `
+                    <tr>
+                      <td>${p.name}</td>
+                      <td>${p.runs}</td>
+                      <td>${p.balls}</td>
+                      <td>${p.status}</td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+
+            <div style="margin-top:14px;">
+              <strong>Bowler:</strong> ${data.bowler}
+            </div>
+
+            ${data.runOutBy ? `
+              <div style="margin-top:6px;">
+                <strong>Run out by:</strong> ${data.runOutBy}
+              </div>
+            ` : ""}
+
+            <p style="margin-top:14px;">
+              <strong>Ball by ball:</strong>
+            </p>
+
+            <div style="
+              display:flex;
+              flex-wrap:wrap;
+              gap:7px;
+              margin-top:8px;
+            ">
+              ${data.balls.map(ball => `
+                <span style="
+                  padding:7px 11px;
+                  border-radius:8px;
+                  background:rgba(255,255,255,.09);
+                  font-weight:700;
+                ">
+                  ${ball === "W" ? "W" : ball}
+                </span>
+              `).join("")}
+            </div>
+
+          </div>
+        `).join("")}
+
+      </div>
+    </div>
+  `;
+}
+
+// ---------- MATCH CENTER ----------
+function renderMatchCenter() {
   const select = document.getElementById("matchSelect");
   const scorecardBody = document.getElementById("scorecardBody");
   const pointsBody = document.getElementById("pointsBody");
   const momBadge = document.getElementById("momBadge");
   const reportsList = document.getElementById("reportsList");
+
   if (!select || !MATCHES || !MATCHES.length) return;
 
   select.innerHTML = MATCHES.map(m =>
     `<option value="${m.id}">${formatMatchDateWithOrdinal(m, MATCHES)} — ${m.label}</option>`
   ).join("");
 
-  function draw(matchId){
+  function draw(matchId) {
     const match = MATCHES.find(m => m.id === matchId) || MATCHES[0];
+
     const mom = findManOfTheMatch(match);
+
     renderWinnerBanner(match);
 
+    // Normal match scorecard
     scorecardBody.innerHTML = match.players.map(p => `
       <tr>
         <td>${p.name}</td>
@@ -263,6 +428,10 @@ function renderMatchCenter(){
       </tr>
     `).join("");
 
+    // NEW: Super Over scorecard
+    renderSuperOver(match);
+
+    // Man of the Match points
     const ranked = match.players
       .map(p => ({ name: p.name, ...momBreakdown(p) }))
       .sort((a, b) => b.total - a.total);
@@ -284,6 +453,7 @@ function renderMatchCenter(){
       ? `<span class="mom-tag">🏆 Man of the Match</span><span class="mom-name">${mom.name}</span><span class="mom-points">${mom.points} pts</span>`
       : "";
 
+    // Player reports
     reportsList.innerHTML = match.players.map(p => `
       <li class="report-card reveal in-view">
         <span class="report-name">${p.name}</span>
@@ -293,16 +463,16 @@ function renderMatchCenter(){
   }
 
   draw(MATCHES[0].id);
+
   select.addEventListener("change", () => draw(select.value));
 }
 
-
-// Season totals — read directly from SEASON_TOTALS (edited daily/after each
-// match), ranked, with Orange Cap / Purple Cap winners shown below.
-function renderSeasonTotals(){
+// ---------- SEASON TOTALS ----------
+function renderSeasonTotals() {
   const battingBody = document.getElementById("seasonBattingBody");
   const bowlingBody = document.getElementById("seasonBowlingBody");
   const capBanner = document.getElementById("capWinnersBanner");
+
   if (!battingBody || !bowlingBody || typeof SEASON_TOTALS === "undefined") return;
 
   const batters = [...SEASON_TOTALS.batters].sort((a, b) => b.runs - a.runs);
@@ -320,12 +490,14 @@ function renderSeasonTotals(){
   const purpleCap = bowlers[0];
 
   if (!capBanner) return;
+
   capBanner.innerHTML = `
     <div class="cap-winner">
       <span class="mom-tag">🍊 Orange Cap Winner</span>
       <span class="mom-name">${orangeCap ? orangeCap.name : "—"}</span>
       <span class="mom-points">${orangeCap ? orangeCap.runs + " runs" : ""}</span>
     </div>
+
     <div class="cap-winner">
       <span class="mom-tag">🟣 Purple Cap Winner</span>
       <span class="mom-name">${purpleCap ? purpleCap.name : "—"}</span>
@@ -335,10 +507,11 @@ function renderSeasonTotals(){
 }
 
 // ---------- 3. TOSS SIMULATOR ----------
-function initToss(){
+function initToss() {
   const btn = document.getElementById("tossBtn");
   const coin = document.getElementById("coin");
   const resultEl = document.getElementById("tossResult");
+
   if (!btn) return;
 
   const captains = ["Squad A", "Squad B"];
@@ -349,34 +522,42 @@ function initToss(){
     resultEl.textContent = "Sikka hawa mein…";
 
     const isHeads = Math.random() < 0.5;
-    const extraSpins = 5; // full rotations before landing
+    const extraSpins = 5;
     const landingDeg = extraSpins * 360 + (isHeads ? 0 : 180);
+
     coin.style.setProperty("--spin-to", `${landingDeg}deg`);
     coin.classList.remove("spinning");
-    // force reflow so the animation restarts
+
     void coin.offsetWidth;
+
     coin.classList.add("spinning");
     coin.style.transform = `rotateY(${landingDeg}deg)`;
 
     setTimeout(() => {
       const winner = captains[Math.floor(Math.random() * captains.length)];
       const choice = choices[Math.floor(Math.random() * choices.length)];
+
       resultEl.textContent = `${isHeads ? "Heads" : "Tails"} — ${winner} won the toss and chose to ${choice}.`;
+
       btn.disabled = false;
     }, 1650);
   });
 }
 
 // ---------- 4. NAV TOGGLE ----------
-function initNav(){
+function initNav() {
   const toggle = document.getElementById("navToggle");
   const links = document.getElementById("navLinks");
+
   if (!toggle) return;
+
   toggle.addEventListener("click", () => {
     const isOpen = links.classList.toggle("open");
+
     toggle.classList.toggle("open", isOpen);
     toggle.setAttribute("aria-expanded", isOpen);
   });
+
   links.querySelectorAll("a").forEach(a => {
     a.addEventListener("click", () => {
       links.classList.remove("open");
@@ -386,36 +567,47 @@ function initNav(){
 }
 
 // ---------- 5. SCROLL REVEAL ----------
-function initReveal(){
+function initReveal() {
   const items = document.querySelectorAll(".reveal");
-  if (!("IntersectionObserver" in window)){
+
+  if (!("IntersectionObserver" in window)) {
     items.forEach(el => el.classList.add("in-view"));
     return;
   }
+
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
-      if (entry.isIntersecting){
+      if (entry.isIntersecting) {
         entry.target.classList.add("in-view");
         observer.unobserve(entry.target);
       }
     });
   }, { threshold: 0.15 });
+
   items.forEach(el => observer.observe(el));
 }
 
 // ---------- 6. SCOREBOARD COUNT-UP ----------
-function initScoreCount(){
+function initScoreCount() {
   const nums = document.querySelectorAll(".score-num");
+
   nums.forEach(el => {
     const target = parseInt(el.dataset.count, 10) || 0;
     const duration = 900;
     const start = performance.now();
-    function frame(now){
+
+    function frame(now) {
       const progress = Math.min((now - start) / duration, 1);
+
       el.textContent = Math.floor(progress * target);
-      if (progress < 1) requestAnimationFrame(frame);
-      else el.textContent = target;
+
+      if (progress < 1) {
+        requestAnimationFrame(frame);
+      } else {
+        el.textContent = target;
+      }
     }
+
     requestAnimationFrame(frame);
   });
 }
