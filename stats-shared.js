@@ -104,12 +104,29 @@ function matchResult(match){
   const entries = Object.entries(match.scores);
   const sorted = [...entries].sort((a, b) => b[1] - a[1]);
   const isTie = sorted.length > 1 && sorted[0][1] === sorted[1][1];
+  let winner = isTie ? null : sorted[0][0];
+  if (isTie && match.superOver){
+    const so = Object.entries(match.superOver)
+      .map(([team, d]) => [team, parseInt(d.score, 10)])
+      .sort((a, b) => b[1] - a[1]);
+    if (so.length > 1 && so[0][1] > so[1][1]) winner = so[0][0];
+  }
   return {
     entries,
     sorted,
-    isTie,
-    winner: isTie ? null : sorted[0][0]
+    isTie: !winner,
+    winner
   };
+}
+
+// Super Over ka chhota scorecard
+function superOverHTML(match){
+  if (!match.superOver) return "";
+  return `<div class="winner-content"><strong>🏏 Super Over</strong>` +
+    Object.entries(match.superOver).map(([team, d]) => `
+      <p><b>${team}: ${d.score}</b><br>
+      ${d.batting.map(p => `${p.name} ${p.runs} (${p.balls}) ${p.status}`).join(", ")}<br>
+      Bowler: ${d.bowler} | Balls: ${d.balls.join(" ")}</p>`).join("") + `</div>`;
 }
 
 // "2026-07-20" -> "20 Jul 2026"
