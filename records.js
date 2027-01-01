@@ -157,6 +157,7 @@ function buildScorecardHTML(match){
   ` : "";
 
   return `
+    ${superOverHTML(match)}
     <div class="stat-panel scorecard-panel">
       <h3>Scorecard</h3>
       <table>
