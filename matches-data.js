@@ -33,6 +33,48 @@
    ============================================ */
 
 const MATCHES = [
+
+   {
+  id: "m24",
+  date: "2027-01-01",
+  label: "Royal Challengers vs Kings",
+  scores: {
+    "Royal Challengers": 54,
+    "Kings": 54
+  },
+  result: "Kings won via Super Over",
+  superOver: {
+    Kings: {
+      score: "5/0",
+      batting: [
+        { name: "YUG", runs: 5, balls: 2, status: "Not Out" }
+      ],
+      bowler: "Aniket Chaudhary",
+      balls: [4, 1]
+    },
+    "Royal Challengers": {
+      score: "4/1",
+      batting: [
+        { name: "Chirag Bhaiya", runs: 0, balls: 1, status: "Run Out" },
+        { name: "Aniket Chaudhary", runs: 4, balls: 5, status: "Not Out" }
+      ],
+      bowler: "Rudra Chaudhary",
+      runOutBy: "Rudra Chaudhary",
+      balls: ["W", 1, 1, 1, 1, 0]
+    }
+  },
+  players: [
+    { name: "Rajeev Kumar", runs: 19, balls: 29, wickets: 0, overs: 1, runsGiven: 14, catches: 0, runOuts: 0 },
+    { name: "YUG", runs: 11, balls: 11, wickets: 0, overs: 3, runsGiven: 17, catches: 0, runOuts: 0 },
+    { name: "Rudra Chaudhary", runs: 12, balls: 10, wickets: 1, overs: 5, runsGiven: 18, catches: 0, runOuts: 1 },
+    { name: "Pankaj Bhaiya", runs: 0, balls: 1, wickets: 0, overs: 1, runsGiven: 5, catches: 0, runOuts: 0 },
+    { name: "Ganja", runs: 1, balls: 4, wickets: 0, overs: 1, runsGiven: 14, catches: 0, runOuts: 0 },
+    { name: "Aniket Chaudhary", runs: 26, balls: 31, wickets: 1, overs: 3, runsGiven: 15, catches: 0, runOuts: 0 },
+    { name: "Chirag Bhaiya", runs: 13, balls: 18, wickets: 1, overs: 3.33, runsGiven: 17, catches: 0, runOuts: 1 },
+    { name: "Devansh Bhaiya", runs: 1, balls: 8, wickets: 0, overs: 1, runsGiven: 8, catches: 0, runOuts: 0 }
+  ]
+},
+   
   {
     id: "m23",
     date: "2026-12-31",
@@ -539,28 +581,28 @@ const MATCHES = [
 
 const SEASON_TOTALS = {
   batters: [
-    { name: "Rudra Chaudhary",  runs: 205 },
-    { name: "Aniket Chaudhary", runs: 298 },
-    { name: "Devansh Bhaiya",   runs: 108 },
-    { name: "YUG",              runs: 248 },
+    { name: "Rudra Chaudhary",  runs: 217 },
+    { name: "Aniket Chaudhary", runs: 324 },
+    { name: "Devansh Bhaiya",   runs: 109 },
+    { name: "YUG",              runs: 259 },
     { name: "Pankaj Bhaiya",    runs: 367 },
-    { name: "Rajeev Kumar",     runs: 83 },
+    { name: "Rajeev Kumar",     runs: 102 },
     { name: "Yogi Ashish",      runs: 125 },
-    { name: "Chirag Bhaiya",    runs: 336 },
+    { name: "Chirag Bhaiya",    runs: 349 },
     { name: "Hardik Swami",     runs: 47 },
     { name: "Atharv",           runs: 42 },
     { name: "Sachin Bhaiya",    runs: 0 },
     { name: "Kartik",           runs: 6 },
     { name: "Tejas",            runs: 4 },
-    { name: "Ganja",            runs: 51 }
+    { name: "Ganja",            runs: 52 }
   ],
   bowlers: [
     { name: "Yogi Ashish",      wickets: 21 },
-    { name: "Chirag Bhaiya",    wickets: 7 },
-    { name: "Aniket Chaudhary", wickets: 21 },
+    { name: "Chirag Bhaiya",    wickets: 8 },
+    { name: "Aniket Chaudhary", wickets: 22 },
     { name: "YUG",              wickets: 26 },
     { name: "Rajeev Kumar",     wickets: 6 },
-    { name: "Rudra Chaudhary",  wickets: 21 },
+    { name: "Rudra Chaudhary",  wickets: 22 },
     { name: "Devansh Bhaiya",   wickets: 8 },
     { name: "Pankaj Bhaiya",    wickets: 6 },
     { name: "Hardik Swami",     wickets: 7 },
