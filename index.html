@@ -462,12 +462,29 @@ function matchResult(match){
   const entries = Object.entries(match.scores);
   const sorted = [...entries].sort((a, b) => b[1] - a[1]);
   const isTie = sorted.length > 1 && sorted[0][1] === sorted[1][1];
+  let winner = isTie ? null : sorted[0][0];
+  if (isTie && match.superOver){
+    const so = Object.entries(match.superOver)
+      .map(([team, d]) => [team, parseInt(d.score, 10)])
+      .sort((a, b) => b[1] - a[1]);
+    if (so.length > 1 && so[0][1] > so[1][1]) winner = so[0][0];
+  }
   return {
     entries,
     sorted,
-    isTie,
-    winner: isTie ? null : sorted[0][0]
+    isTie: !winner,
+    winner
   };
+}
+
+// Super Over ka chhota scorecard
+function superOverHTML(match){
+  if (!match.superOver) return "";
+  return `<div class="winner-content"><strong>🏏 Super Over</strong>` +
+    Object.entries(match.superOver).map(([team, d]) => `
+      <p><b>${team}: ${d.score}</b><br>
+      ${d.batting.map(p => `${p.name} ${p.runs} (${p.balls}) ${p.status}`).join(", ")}<br>
+      Bowler: ${d.bowler} | Balls: ${d.balls.join(" ")}</p>`).join("") + `</div>`;
 }
 
 // "2026-07-20" -> "20 Jul 2026"
@@ -657,6 +674,7 @@ function buildScorecardHTML(match){
   ` : "";
 
   return `
+    ${superOverHTML(match)}
     <div class="stat-panel scorecard-panel">
       <h3>Scorecard</h3>
       <table>
@@ -873,7 +891,7 @@ function renderWinnerBanner(match){
 
   const entries = Object.entries(match.scores);
   const sorted = [...entries].sort((a, b) => b[1] - a[1]);
-  const isTie = sorted.length > 1 && sorted[0][1] === sorted[1][1];
+  const { isTie, winner } = matchResult(match);
 
   if (isTie){
     banner.className = "winner-banner reveal in-view";
@@ -893,7 +911,7 @@ function renderWinnerBanner(match){
     return;
   }
 
-  const winnerName = sorted[0][0];
+  const winnerName = winner;
   const scoreLine = entries.map(([name, runs]) => `${name} ${runs}`).join("  vs  ");
   banner.className = "winner-banner reveal in-view";
   banner.innerHTML = `
@@ -902,12 +920,12 @@ function renderWinnerBanner(match){
         ${entries.map(([name, runs]) => `<span class="wts"><span class="wts-name">${name}</span> made <span class="wts-runs">${runs}</span></span>`).join('<span class="winner-vs">vs</span>')}
       </div>
       <div class="winner-result">
-        <span class="mom-tag">🏆 Match Winner</span>
+        <span class="mom-tag">🏆 ${match.superOver ? "Super Over Winner" : "Match Winner"}</span>
         <span class="winner-name">${winnerName}</span>
         <span class="winner-congrats">Zabardast jeet! 🎉</span>
       </div>
     </div>
-  `;
+  ` + superOverHTML(match);
 }
 
 function renderMatchCenter(){
