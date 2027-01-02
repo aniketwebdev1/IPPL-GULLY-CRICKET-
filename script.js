@@ -1,4 +1,3 @@
-
 /* ============================================
    IPPL — script.js
    ============================================ */
@@ -436,18 +435,25 @@ function renderMatchCenter() {
       .map(p => ({ name: p.name, ...momBreakdown(p) }))
       .sort((a, b) => b.total - a.total);
 
-    pointsBody.innerHTML = ranked.map(p => `
+    pointsBody.innerHTML = ranked.map(p => {
+      const s = match.players.find(x => x.name === p.name);
+      const bat = s.balls > 0 ? `SR ${Math.floor(strikeRate(s.runs, s.balls) * 10) / 10}` : "";
+      const bowl = s.overs > 0 ? `Econ ${Math.round(economy(s.runsGiven, s.overs) * 100) / 100}` : "";
+      const cell = (v, why) => `${v > 0 ? "+" + v : v}<small class="why">${why}</small>`;
+      const field = [s.catches ? `${s.catches} catch × 2` : "", s.runOuts ? `${s.runOuts} run out × 2` : ""].filter(Boolean).join(", ");
+      return `
       <tr class="${mom && p.name === mom.name ? "mom-row" : ""}">
         <td>${p.name}${mom && p.name === mom.name ? " 🏆" : ""}</td>
-        <td>${p.base}</td>
-        <td>${p.batBonus > 0 ? "+" + p.batBonus : "—"}</td>
-        <td>${p.batBonus < 0 ? p.batBonus : "—"}</td>
-        <td>${p.bowlBonus > 0 ? "+" + p.bowlBonus : "—"}</td>
-        <td>${p.bowlBonus < 0 ? p.bowlBonus : "—"}</td>
-        <td>${p.fieldBonus ? "+" + p.fieldBonus : "—"}</td>
+        <td>${p.base}<small class="why">${s.runs}×2 + ${s.wickets}×4</small></td>
+        <td>${bat && p.batBonus >= 0 ? cell(p.batBonus, bat) : "—"}</td>
+        <td>${p.batBonus < 0 ? cell(p.batBonus, bat) : "—"}</td>
+        <td>${bowl && p.bowlBonus >= 0 ? cell(p.bowlBonus, bowl) : "—"}</td>
+        <td>${p.bowlBonus < 0 ? cell(p.bowlBonus, bowl) : "—"}</td>
+        <td>${field ? cell(p.fieldBonus, field) : "—"}</td>
         <td class="points-total">${p.total}</td>
       </tr>
-    `).join("");
+    `;
+    }).join("");
 
     momBadge.innerHTML = mom
       ? `<span class="mom-tag">🏆 Man of the Match</span><span class="mom-name">${mom.name}</span><span class="mom-points">${mom.points} pts</span>`
